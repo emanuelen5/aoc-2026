@@ -38,6 +38,3 @@ Run all tests for a specific day:
 ```bash
 cargo test --lib day01
 ```
-
-CI (`.github/workflows/test.yml`) runs all tests except the `*_input` ones, since `input.txt` files are not committed.
-Commit the `example*.txt` files so the example tests can run there.
