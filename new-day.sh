@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Script to create a new day directory and optionally download the input
-# Usage: ./new_day.sh <day_number>
-# Example: ./new_day.sh 1
+# Usage: ./new-day.sh <day_number>
+# Example: ./new-day.sh 1
 
 set -e
 
@@ -36,7 +36,8 @@ echo "✓ Created src/$dayname.rs"
 
 # Add module declaration to lib.rs
 sed -i "s|// pub mod $dayname;|pub mod $dayname;|" src/lib.rs
-echo "✓ Updated src/lib.rs"
+sed -i "s|// \(.* run_day!($dayname,\)|\1|" src/main.rs
+echo "✓ Updated src/lib.rs and src/main.rs"
 
 # Create input.txt placeholder
 touch "$DIR/input.txt"
@@ -52,7 +53,7 @@ download-input() {
     session=$(cat .session)
     echo "Attempting to download input for day $1..."
 
-    if curl -s -f -b "session=$session" "https://adventofcode.com/2025/day/$1/input" -o "$DIR/input.txt"; then
+    if curl -s -f -b "session=$session" "https://adventofcode.com/2026/day/$1/input" -o "$DIR/input.txt"; then
         echo "✓ Downloaded input to $DIR/input.txt"
     else
         echo "✗ Failed to download input. Please add it manually to $DIR/input.txt"
@@ -69,4 +70,4 @@ fi
 
 echo ""
 echo "Ready to start! Edit src/$dayname.rs and run:"
-echo "  ./run_day.sh $1"
+echo "  ./run-day.sh $1"

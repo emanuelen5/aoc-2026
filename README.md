@@ -1,15 +1,15 @@
-# Advent of Code 2025 in Rust
+# Advent of Code 2026 in Rust
 
 ## Starting a new day
 
 ```bash
-./new_day.sh 1
+./new-day.sh 1
 ```
 
 This will:
-- Create `day01/` directory with `input.txt` and `example1.txt`
+- Create `inputs/day01/` directory with `input.txt` and `example1.txt`
 - Create `src/day01.rs` from the template `./template.rs`
-- Update `src/lib.rs` to include the new module
+- Enable the new module in `src/lib.rs` and `src/main.rs`
 - Optionally download your puzzle input (if `.session` file exists)
 
 ### Automatically download puzzle inputs
@@ -28,6 +28,8 @@ To set it up:
 cargo run 1
 # Day 2, part 1
 cargo run 2 1
+# Tests for day 1 (example tests)
+./run-day.sh 1
 ```
 
 ### Running tests

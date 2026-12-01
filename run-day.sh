@@ -10,7 +10,7 @@ fi
 
 lib_name="$(printf "day%02d" "$DAY")"
 
-available_days=$(echo inputs/day* | sed 's/inputs\/day0//g' | sed 's/inputs\/day//g' | xargs printf '%d ' | column)
+available_days=$(echo inputs/day* | sed 's/inputs\/day0//g' | sed 's/inputs\/day//g' | xargs printf '%d ' 2>/dev/null | column) || available_days="none"
 
 if [ ! -f "src/$lib_name.rs" ]; then
   echo "The library ./src/$lib_name.rs does not exist." >&2
