@@ -36,6 +36,7 @@ echo "✓ Created src/$dayname.rs"
 
 # Add module declaration to lib.rs
 sed -i "s|// pub mod $dayname;|pub mod $dayname;|" src/lib.rs
+sed -i '/BEGIN placeholder test/,/END placeholder test/d' src/lib.rs
 sed -i "s|// \(.* run_day!($dayname,\)|\1|" src/main.rs
 echo "✓ Updated src/lib.rs and src/main.rs"
 
