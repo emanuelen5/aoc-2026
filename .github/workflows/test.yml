@@ -1,4 +1,4 @@
-name: Tests
+name: Build and test
 
 on:
   push:
@@ -17,6 +17,8 @@ jobs:
           rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update
           rustup default "$RUST_VERSION"
           cargo --version
+      - name: Build
+        run: cargo build --all-targets
       # Puzzle inputs (input.txt) are gitignored, so only the example tests can run here
       - name: Run tests
         run: cargo test -- --skip _input
