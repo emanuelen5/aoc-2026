@@ -6,3 +6,6 @@ edition = "2024"
 [[bin]]
 name = "aoc"
 path = "src/main.rs"
+
+[dev-dependencies]
+indoc = "2.0.8"
