@@ -42,7 +42,9 @@ pub fn part1(_input: &str) -> usize {
 }
 
 pub fn part2(_input: &str) -> i32 {
-    todo!("Part 2 not yet implemented")
+    let mega_barcode: String = _input.lines().collect();
+
+    instructions_for_line(&mega_barcode).len() as i32
 }
 
 #[cfg(test)]
@@ -75,11 +77,20 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
+    fn test_part2_pattern() {
+        assert_eq!(
+            "rrovbrgog?yy?vro",
+            instructions_for_line(
+                "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+            )
+        );
+    }
+
+    #[test]
     fn test_part2_example() {
         let input =
-            std::fs::read_to_string("inputs/day04/example1.txt").expect("Example file not found");
-        assert_eq!(3, part2(&input));
+            std::fs::read_to_string("inputs/day04/example2.txt").expect("Example file not found");
+        assert_eq!(16, part2(&input));
     }
 
     #[test]
