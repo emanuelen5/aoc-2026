@@ -31,10 +31,3 @@ cargo run 2 1
 # Tests for day 1 (example tests)
 ./run-day.sh 1
 ```
-
-### Running tests
-
-Run all tests for a specific day:
-```bash
-cargo test --lib day01
-```
