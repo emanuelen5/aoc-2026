@@ -22,33 +22,7 @@ fn positions_of_trees(lines: Lines) -> HashSet<Position> {
     positions
 }
 
-fn find_squares(positions: HashSet<Position>) -> i32 {
-    let mut squares = 0;
-    for top_left in positions.iter() {
-        for bottom_right in positions.iter() {
-            if bottom_right.x <= top_left.x || bottom_right.y <= top_left.y {
-                continue;
-            }
-
-            let is_square = bottom_right.x - top_left.x == bottom_right.y - top_left.y;
-
-            let corners_exist = positions.contains(&Position {
-                x: bottom_right.x,
-                y: top_left.y,
-            }) && positions.contains(&Position {
-                x: top_left.x,
-                y: bottom_right.y,
-            });
-
-            if corners_exist && is_square {
-                squares += 1;
-            }
-        }
-    }
-    squares
-}
-
-fn find_slanted_squares(positions: HashSet<Position>) -> i32 {
+fn find_squares(positions: HashSet<Position>, look_for_slants: bool) -> i32 {
     let mut squares = 0;
     for top_left in positions.iter() {
         for top_right in positions.iter() {
@@ -61,6 +35,10 @@ fn find_slanted_squares(positions: HashSet<Position>) -> i32 {
 
             let dx = top_right.x as isize - top_left.x as isize;
             let dy = top_right.y as isize - top_left.y as isize;
+
+            if !look_for_slants && top_left.y != top_right.y {
+                continue;
+            }
 
             let bottom_right = Position {
                 x: top_right.x - dy,
@@ -85,13 +63,13 @@ fn find_slanted_squares(positions: HashSet<Position>) -> i32 {
 pub fn part1(_input: &str) -> i32 {
     let positions = positions_of_trees(_input.lines());
 
-    find_squares(positions)
+    find_squares(positions, false)
 }
 
 pub fn part2(_input: &str) -> i32 {
     let positions = positions_of_trees(_input.lines());
 
-    find_slanted_squares(positions)
+    find_squares(positions, true)
 }
 
 #[cfg(test)]
