@@ -78,10 +78,6 @@ fn calculate_travel_distance(colors: Vec<Color>) -> i32 {
     distance
 }
 
-fn colors_to_string(colors: Vec<Color>) -> String {
-    colors.into_iter().map(|c| c.to_string()).collect()
-}
-
 pub fn part1(_input: &str) -> i32 {
     let instructions = line_as_colors(_input.lines().nth(0).unwrap());
 
@@ -134,6 +130,10 @@ fn sort_to_max_distance(colors: Vec<Color>) -> Vec<Color> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn colors_to_string(colors: Vec<Color>) -> String {
+        colors.into_iter().map(|c| c.to_string()).collect()
+    }
 
     #[test]
     fn test_part1_examples() {
