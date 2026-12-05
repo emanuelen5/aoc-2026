@@ -46,7 +46,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
     fn test_part2_example() {
         let input =
             std::fs::read_to_string("inputs/day01/example1.txt").expect("Example file not found");
