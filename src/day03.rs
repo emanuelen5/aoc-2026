@@ -19,11 +19,8 @@ fn positions_of_trees(lines: Lines) -> HashSet<Position> {
     positions
 }
 
-pub fn part1(_input: &str) -> i32 {
-    let positions = positions_of_trees(_input.lines());
-
-    let mut rectangles = 0;
-
+fn find_squares(positions: HashSet<Position>) -> i32 {
+    let mut squares = 0;
     for top_left in positions.iter() {
         for bottom_right in positions.iter() {
             if bottom_right.x <= top_left.x || bottom_right.y <= top_left.y {
@@ -41,16 +38,17 @@ pub fn part1(_input: &str) -> i32 {
             });
 
             if corners_exist && is_square {
-                rectangles += 1;
-                println!(
-                    "Found rectangle with top_left: {:?}, bottom_right: {:?}",
-                    top_left, bottom_right
-                );
+                squares += 1;
             }
         }
     }
+    squares
+}
 
-    rectangles
+pub fn part1(_input: &str) -> i32 {
+    let positions = positions_of_trees(_input.lines());
+
+    find_squares(positions)
 }
 
 pub fn part2(_input: &str) -> i32 {
