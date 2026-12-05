@@ -47,6 +47,10 @@ echo "✓ Created $DIR/input.txt (empty)"
 # Create empty example file
 touch "$DIR/example1.txt"
 echo "✓ Created $DIR/example1.txt"
+
+# Stage the scaffolding so it is ready to commit
+git add "src/$dayname.rs" "$DIR/example1.txt" src/lib.rs src/main.rs
+echo "✓ Staged the new files and the src/lib.rs and src/main.rs changes"
 echo ""
 
 download-input() {
