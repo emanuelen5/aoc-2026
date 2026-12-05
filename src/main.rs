@@ -39,7 +39,7 @@ fn main() {
     match day {
         1 => run_day!(day01, part),
         2 => run_day!(day02, part),
-        // 3 => run_day!(day03, part),
+        3 => run_day!(day03, part),
         // 4 => run_day!(day04, part),
         // 5 => run_day!(day05, part),
         // 6 => run_day!(day06, part),
